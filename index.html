@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>birdy store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!--navbar-->
+    <nav class="navbar">
+        <div class="logo">
+        <img src="image1/brd1.png" alt="logo" width="18%" height="20%"></div>
+        <ul type="none" class="pages">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#birds">Birds</a></li>
+             <li><a href="#categories">Category</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="icons">
+            <a href="#"><img src="image1/searchicon.png" alt="searchicon" width="2.5%" height="4%"></a>
+            <a href="#"><img src="image1/shopping.png" alt="carticon" width="2.8%" height="4%"></a>
+            <a href="login.html" target="_blank" rel="noopener"><img src="image1/login.png" alt="loginicon" width="2.8%" height="4%"></a>
+        </div>
+    </nav>
+
+    <!--home-->
+    <section class="home" id="home">
+        <div class="home-cont">
+            <h1>Welcome To  </h1> <img src="image1/img2.png" alt="logo home" class="logo_home">
+                <p>Your best choice for lovely Birds.</p>
+                <a href="#categories" class="shop-btn"> Shop Now → </a>
+        </div>
+
+    </section>
+
+    <!-- ===== Products Section ===== -->
+    <section class="prods" id="products">
+
+    <h1 class="prods-title">Explore Our Categories</h1>
+    <p class="prods-sub">Find everything your feathered friend needs</p>
+    <span class="decoration">── ♡ ──</span>
+
+    <!-- Radio buttons (hidden). They MUST come before .cats and .items -->
+    <input class="rad" type="radio" name="pick" id="pick-birds" checked>
+    <input class="rad" type="radio" name="pick" id="pick-parrots">
+    <input class="rad" type="radio" name="pick" id="pick-supplies">
+
+    <!-- Category cards -->
+    <div class="cats" id="categories">
+
+        <label class="cat cat1" for="pick-birds">
+            <img class="cat-img" src="image1/badajly.png" alt="Cheerful Birds">
+            <span class="cat-name">Cheerful Birds</span>
+            <audio class="cat-snd" controls preload="metadata" src="audio/birds.mp3"></audio>
+        </label>
+
+        <label class="cat cat2" for="pick-parrots">
+            <img class="cat-img" src="image1/macawred.jpg" alt="Colorful Parrots">
+            <span class="cat-name">Colorful Parrots</span>
+            <audio class="cat-snd" controls preload="metadata" src="audio/parrots.mp3"></audio>
+        </label>
+
+        <label class="cat cat3" for="pick-supplies">
+            <img class="cat-img" src="image1/cat.png" alt="Cozy Supplies">
+            <span class="cat-name">Cozy Supplies</span>
+        </label>
+
+    </div>
+
+    <!-- Products part (separate from the filter cards). Only the title of the selected category is shown. -->
+    <h2 class="shelf shelf-birds">Our Lovely Birds</h2>
+    <h2 class="shelf shelf-parrots">Our Colorful Parrots</h2>
+    <h2 class="shelf shelf-supplies">Our Bird Supplies</h2>
+
+    <div class="items" id="birds">
+
+        <!-- ========== BIRDS (8) ========== -->
+        <article class="prod is-bird">
+            <div class="prod-pic"><img src="image1/canary1.png" alt="Song Canary"></div>
+            <div class="prod-box">
+                <div class="prod-front"><h3 class="prod-name">Song Canary</h3></div>
+                <div class="prod-back">
+                    <h3 class="prod-title">Song Canary</h3>
+                    <p class="prod-desc">A sunny yellow singer that fills your home with sweet morning songs.</p>
+                    <span class="prod-price">$45</span>
+                    <span class="prod-stat ok">Available</span>
+                    <button class="prod-buy">Buy Now</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="prod is-bird">
+            <div class="prod-pic"><img src="image1/zibra.png" alt="Zebra Finch"></div>
+            <div class="prod-box">
+                <div class="prod-front"><h3 class="prod-name">Zebra Finch</h3></div>
+                <div class="prod-back">
+                    <h3 class="prod-title">Zebra Finch</h3>
+                    <p class="prod-desc">Tiny, playful and social. Loves company and cheerful chirping.</p>
+                    <span class="prod-price">$30</span>
+                    <span class="prod-stat ok">Available</span>
+                    <button class="prod-buy">Buy Now</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="prod is-bird">
+            <div class="prod-pic"><img src="image1/joldfinish.png" alt="Gouldian Finch"></div>
+            <div class="prod-box">
+                <div class="prod-front"><h3 class="prod-name">Gouldian Finch</h3></div>
+                <div class="prod-back">
+                    <h3 class="prod-title">Gouldian Finch</h3>
+                    <p class="prod-desc">A rainbow-colored beauty with gentle manners and a soft voice.</p>
+                    <span class="prod-price">$85</span>
+                    <span class="prod-stat ok">Available</span>
+                    <button class="prod-buy">Buy Now</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="prod is-bird">
+            <div class="prod-pic"><img src="image1/jawa.png" alt="Java Sparrow"></div>
+            <div class="prod-box">
+                <div class="prod-front"><h3 class="prod-name">Java Sparrow</h3></div>
+                <div class="prod-back">
+                    <h3 class="prod-title">Java Sparrow</h3>
+                    <p class="prod-desc">Elegant grey feathers with a pink beak. Calm, tidy and easy to care for.</p>
+                    <span class="prod-price">$55</span>
+                    <span class="prod-stat ok">Available</span>
+                    <button class="prod-buy">Buy Now</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="prod is-bird">
+            <div class="prod-pic"><img src="image1/cockatiel.jpg" alt="Cockatiel"></div>
+            <div class="prod-box">
+                <div class="prod-front"><h3 class="prod-name">Cockatiel</h3></div>
+                <div class="prod-back">
+                    <h3 class="prod-title">Cockatiel</h3>
+                    <p class="prod-desc">A sweet whistler with a fluffy crest. Gentle, cuddly and easy to train.</p>
+                    <span class="prod-price">$60</span>
+                    <span class="prod-stat ok">Available</span>
+                    <button class="prod-buy">Buy Now</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="prod is-bird">
+            <div class="prod-pic"><img src="image1/whfinish.png" alt="Society Finch"></div>
+            <div class="prod-box">
+                <div class="prod-front"><h3 class="prod-name">Society Finch</h3></div>
+                <div class="prod-back">
+                    <h3 class="prod-title">Society Finch</h3>
+                    <p class="prod-desc">Friendly and gentle. A perfect first bird for calm and happy homes.</p>
+                    <span class="prod-price">$35</span>
+                    <span class="prod-stat ok">Available</span>
+                    <button class="prod-buy">Buy Now</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="prod is-bird">
+            <div class="prod-pic"><img src="image1/badajly.png" alt="Sky Budgie"></div>
+            <div class="prod-box">
+                <div class="prod-front"><h3 class="prod-name">Sky Budgie</h3></div>
+                <div class="prod-back">
+                    <h3 class="prod-title">Sky Budgie</h3>
+                    <p class="prod-desc">A sky-blue chatterbox that is smart, lively and loves to learn words.</p>
+                    <span class="prod-price">$40</span>
+                    <span class="prod-stat ok">Available</span>
+                    <button class="prod-buy">Buy Now</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="prod is-bird">
+            <div class="prod-pic"><img src="image1/heart.png" alt="Lovebird"></div>
+            <div class="prod-box">
+                <div class="prod-front"><h3 class="prod-name">Lovebird</h3></div>
+                <div class="prod-back">
+                    <h3 class="prod-title">Lovebird</h3>
+                    <p class="prod-desc">Small, affectionate, and full of playful charm.</p>
+                    <span class="prod-price">$70</span>
+                    <span class="prod-stat ok">Available</span>
+                    <button class="prod-buy">Buy Now</button>
+                </div>
+            </div>
+        </article>
+
+        <!-- ========== PARROTS (4) ========== -->
+        <article class="prod is-parrot">
+            <div class="prod-pic"><img src="image1/macawblue.jpg" alt="Blue and Gold Macaw"></div>
+            <div class="prod-box">
+                <div class="prod-front"><h3 class="prod-name">Blue&Gold Macaw</h3></div>
+                <div class="prod-back">
+                    <h3 class="prod-title">Blue&Gold Macaw</h3>
+                    <p class="prod-desc">A bold and loving giant with bright feathers and a big personality.</p>
+                    <span class="prod-price">$1,200</span>
+                    <span class="prod-stat ok">Available</span>
+                    <button class="prod-buy">Buy Now</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="prod is-parrot">
+            <div class="prod-pic"><img src="image1/casco.png" alt="African Grey"></div>
+            <div class="prod-box">
+                <div class="prod-front"><h3 class="prod-name">African Grey</h3></div>
+                <div class="prod-back">
+                    <h3 class="prod-title">African Grey</h3>
+                    <p class="prod-desc">One of the smartest parrots. Learns words fast and loves to talk.</p>
+                    <span class="prod-price">$950</span>
+                    <span class="prod-stat ok">Available</span>
+                    <button class="prod-buy">Buy Now</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="prod is-parrot">
+            <div class="prod-pic"><img src="image1/amazon.png" alt="Amazon Parrot"></div>
+            <div class="prod-box">
+                <div class="prod-front"><h3 class="prod-name">Amazon Parrot</h3></div>
+                <div class="prod-back">
+                    <h3 class="prod-title">Amazon Parrot</h3>
+                    <p class="prod-desc">Energetic and affectionate—great for social bird families.</p>
+                    <span class="prod-price">$120</span>
+                    <span class="prod-stat ok">Available</span>
+                    <button class="prod-buy">Buy Now</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="prod is-parrot">
+            <div class="prod-pic"><img src="image1/macawred.jpg" alt="Macaw Red"></div>
+            <div class="prod-box">
+                <div class="prod-front"><h3 class="prod-name">Macaw Red</h3></div>
+                <div class="prod-back">
+                    <h3 class="prod-title">Macaw Red</h3>
+                    <p class="prod-desc">Friendly, affectionate, and wonderfully entertaining companions.</p>
+                    <span class="prod-price">$350</span>
+                    <span class="prod-stat ok">Available</span>
+                    <button class="prod-buy">Buy Now</button>
+                </div>
+            </div>
+        </article>
+
+        <!-- ========== SUPPLIES (4) ========== -->
+        <article class="prod is-supply">
+            <div class="prod-pic"><img src="image1/s2.png" alt="Golden Dome Cage"></div>
+            <div class="prod-box">
+                <div class="prod-front"><h3 class="prod-name">Golden Dome Cage</h3></div>
+                <div class="prod-back">
+                    <h3 class="prod-title">Golden Dome Cage</h3>
+                    <p class="prod-desc">A shiny gold cage with wooden perches and two feeding cups.</p>
+                    <span class="prod-price">$85</span>
+                    <span class="prod-stat ok">Available</span>
+                    <button class="prod-buy">Buy Now</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="prod is-supply">
+            <div class="prod-pic"><img src="image1/s1.png" alt="Premium Seed Mix"></div>
+            <div class="prod-box">
+                <div class="prod-front"><h3 class="prod-name">Premium Seed Mix</h3></div>
+                <div class="prod-back">
+                    <h3 class="prod-title">Premium Seed Mix</h3>
+                    <p class="prod-desc">A rich mix of seeds and grains in a handy box with a lid.</p>
+                    <span class="prod-price">$12</span>
+                    <span class="prod-stat ok">Available</span>
+                    <button class="prod-buy">Buy Now</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="prod is-supply">
+            <div class="prod-pic"><img src="image1/s3.png" alt="Bell and Bead Toy"></div>
+            <div class="prod-box">
+                <div class="prod-front"><h3 class="prod-name">Bell&Bead Toy</h3></div>
+                <div class="prod-back">
+                    <h3 class="prod-title">Bell&Bead Toy</h3>
+                    <p class="prod-desc">Colorful beads and shiny bells that make playtime fun.</p>
+                    <span class="prod-price">$18</span>
+                    <span class="prod-stat ok">Available</span>
+                    <button class="prod-buy">Buy Now</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="prod is-supply">
+            <div class="prod-pic"><img src="image1/s4.png" alt="Wooden Ladder"></div>
+            <div class="prod-box">
+                <div class="prod-front"><h3 class="prod-name">Wooden Ladder</h3></div>
+                <div class="prod-back">
+                    <h3 class="prod-title">Wooden Ladder</h3>
+                    <p class="prod-desc">A natural wood ladder for climbing, playing and exercise.</p>
+                    <span class="prod-price">$15</span>
+                    <span class="prod-stat ok">Available</span>
+                    <button class="prod-buy">Buy Now</button>
+                </div>
+            </div>
+        </article>
+
+    </div>
+
+</section>
+
+    <!-- ===== About Us: bird care + videos ===== -->
+    <section class="abt" id="about">
+
+        <p class="abt-tag">About Us</p>
+        <h2 class="abt-title">Happy Birds, Happy Home</h2>
+        <p class="abt-text">Small tips and lovely moments for bird lovers.</p>
+
+        <!-- 6 care tips: 6 round cards placed around a circle, with a title in the middle -->
+        <div class="tips">
+            <article class="tip">
+                <span class="tip-num">01</span>
+                <span class="tip-ico">🌾</span>
+                <h3 class="tip-name">Good Food</h3>
+                <p class="tip-text">Fresh seeds and veggies every day.</p>
+            </article>
+            <article class="tip">
+                <span class="tip-num">02</span>
+                <span class="tip-ico">💧</span>
+                <h3 class="tip-name">Clean Water</h3>
+                <p class="tip-text">Change the water daily.</p>
+            </article>
+            <article class="tip">
+                <span class="tip-num">03</span>
+                <span class="tip-ico">🏠</span>
+                <h3 class="tip-name">Big Cage</h3>
+                <p class="tip-text">Room to flap and play.</p>
+            </article>
+            <article class="tip">
+                <span class="tip-num">04</span>
+                <span class="tip-ico">🎾</span>
+                <h3 class="tip-name">Playtime</h3>
+                <p class="tip-text">Toys keep birds happy.</p>
+            </article>
+            <article class="tip">
+                <span class="tip-num">05</span>
+                <span class="tip-ico">🩺</span>
+                <h3 class="tip-name">Check-ups</h3>
+                <p class="tip-text">Visit the vet once a year.</p>
+            </article>
+            <article class="tip">
+                <span class="tip-num">06</span>
+                <span class="tip-ico">💛</span>
+                <h3 class="tip-name">Love</h3>
+                <p class="tip-text">Talk and sing with your bird.</p>
+            </article>
+
+            <!-- the middle of the circle -->
+            <div class="tips-mid">
+                <span class="mid-ico">🐦</span>
+                <h3 class="mid-name">Bird Care</h3>
+            </div>
+        </div>
+
+        <!-- videos: a big round screen on the left, and 4 small circles on the right to choose the video (CSS only, no JavaScript).
+             The bird video (v4) is the one that is loaded and shown when the page opens. -->
+        <h3 class="abt-sub">Birdy Moments</h3>
+
+        <div class="tv">
+            <input class="rad" type="radio" name="vidpick" id="v1">
+            <input class="rad" type="radio" name="vidpick" id="v2">
+            <input class="rad" type="radio" name="vidpick" id="v3">
+            <input class="rad" type="radio" name="vidpick" id="v4" checked>
+
+            <div class="tv-screen">
+                <video class="tv-vid tv-v4" autoplay muted disablepictureinpicture loop playsinline preload="auto">
+                    <source src="video/v4.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <video class="tv-vid tv-v1" autoplay muted disablepictureinpicture loop playsinline preload="metadata">
+                    <source src="video/v1.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <video class="tv-vid tv-v2" autoplay muted disablepictureinpicture loop playsinline preload="metadata">
+                    <source src="video/v2.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <video class="tv-vid tv-v3" autoplay muted disablepictureinpicture loop playsinline preload="metadata">
+                    <source src="video/v3.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+
+            <div class="tv-list">
+                <label class="tv-pick tv-p4" for="v4">
+                    <video class="tv-thumb" muted playsinline disablepictureinpicture disableremoteplayback preload="metadata">
+                        <source src="video/v4.mp4#t=0.5" type="video/mp4">
+                    </video>
+                    <span class="tv-name">Little Songbird</span>
+                </label>
+                <label class="tv-pick tv-p1" for="v1">
+                    <video class="tv-thumb" muted playsinline disablepictureinpicture disableremoteplayback preload="metadata">
+                        <source src="video/v1.mp4#t=0.5" type="video/mp4">
+                    </video>
+                    <span class="tv-name">Colorful Parrot</span>
+                </label>
+                <label class="tv-pick tv-p2" for="v2">
+                    <video class="tv-thumb" muted playsinline disablepictureinpicture disableremoteplayback preload="metadata">
+                        <source src="video/v2.mp4#t=0.5" type="video/mp4">
+                    </video>
+                    <span class="tv-name">Sweet Parrot</span>
+                </label>
+                <label class="tv-pick tv-p3" for="v3">
+                    <video class="tv-thumb" muted playsinline disablepictureinpicture disableremoteplayback preload="metadata">
+                        <source src="video/v3.mp4#t=0.5" type="video/mp4">
+                    </video>
+                    <span class="tv-name">Happy Parrot</span>
+                </label>
+            </div>
+        </div>
+
+        <p class="abt-end">Questions about your bird? We are happy to help.</p>
+        <div class="abt-btn"><a href="#contact" class="shop-btn">Contact Us →</a></div>
+
+    </section>
+
+    <!--footer  -->
+    <footer class="footer" id="contact">
+        <div class="footer-container">
+
+            <!-- Logo and Description -->
+            <div class="footer-section">
+                <img src="image1/img2.png" alt="Birdy Logo" class="footer-logo">
+                <p>Your best choice for lovely Birds.</p>
+                <p>Bringing happiness and beauty to your home.</p>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#birds">Birds</a></li>
+                    <li><a href="#categories">Category</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact -->
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>📧 Email: info@birdy.com</p>
+                <p>📞 Phone: +218 91 000 0000</p>
+            </div>
+
+        </div>
+
+        <!-- Copyright -->
+        <div class="footer-bottom">
+            <p>© 2026 Birdy. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+   <script>
+    // ===== Birdy: sound for the 4 round videos =====
+    const videoRadios = document.querySelectorAll('input[name="vidpick"]');
+    const bigVideos = document.querySelectorAll('.tv-vid');
+
+    videoRadios.forEach(function (radio) {
+      radio.addEventListener('click', function () { playWithSound(radio.id); });
+    });
+
+    function playWithSound(id) {
+      bigVideos.forEach(function (video) { video.pause(); video.muted = true; });
+      const chosen = document.querySelector('.tv-' + id);
+      chosen.muted = false;
+      chosen.play().catch(function () {});
+    }
+    </script>
+</body>
+</html>

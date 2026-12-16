@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birdy | Login</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- top: logo and a link back to the store -->
+    <header class="log-top">
+        <a href="index.html"><img class="log-logo" src="image1/brd1.png" alt="Birdy logo"></a>
+        <a href="index.html" class="log-back">← Back to Birdy</a>
+    </header>
+
+    <main class="log-box">
+
+        <h1 class="log-title">Birdy Accounts</h1>
+        <p class="log-sub">Join our flock of bird lovers</p>
+        <span class="log-deco">── ♡ ──</span>
+
+        <!-- add / update form (the ids are used by login.js) -->
+        <form id="crudForm" class="log-form">
+            <input type="text" id="name" placeholder="Your name" required>
+            <input type="email" id="email" placeholder="Your email" required>
+            <button type="submit" id="submitBtn" class="add-btn">➕ Add</button>
+        </form>
+
+        <!-- search -->
+        <input type="text" id="search" placeholder="🔍 Search by name or email">
+
+        <!-- the saved accounts are written here by login.js -->
+        <ul id="userList"></ul>
+        <p id="emptyMsg">No accounts yet. Add the first one! 🐦</p>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,1177 @@
+/* =====================================================================
+   BIRDY STORE - style.css
+   The rules are in the same order as the page (index.html):
+     1. General          4. Products (title, categories, cards)
+     2. Navbar           5. About Us (tips + videos)
+     3. Home             6. Footer
+      
+   ===================================================================== */
+
+
+/* ===================== 1. GENERAL ===================== */
+html {
+    scroll-behavior: smooth;      /* smooth jump when a link or the top button is pressed */
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    background-color: aliceblue;
+    padding-top: 5%;              /* space for the fixed navbar */
+}
+/* the places where the navbar links stop (so the fixed navbar does not cover them) */
+#home, #categories, #birds {
+    scroll-margin-top: 8em;
+}
+
+
+/* ===================== 2. NAVBAR ===================== */
+
+.navbar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.2% 2%;
+    background-color: aliceblue;
+    position: fixed;
+    top: 0%;
+    left: 0%;
+    z-index: 1000000;
+}
+.logo {
+    width: 12%;
+}
+.logo img {
+    width: 120%;
+}
+.pages {
+    display: flex;
+    list-style: none;
+    gap: 3%;
+    align-items: center;
+    width: 45%;
+}
+.pages li {
+    margin: 0 2%;
+}
+.pages a {
+    padding: 15%;
+    text-decoration: none;
+    color: #14584d;
+    font-size: 150%;
+    transition: all 0.3s ease;
+    /* the line under the link: hidden at first (width 0%) */
+    background-image: linear-gradient(90deg, #65A878, #269FC2);
+    background-repeat: no-repeat;
+    background-position: 0% 95%;
+    background-size: 0% 0.12em;
+}
+.pages a:hover {
+    color: #269FC2;
+    background-size: 100% 0.12em;   /* the line grows to full width */
+}
+.icons {
+    display: flex;
+    align-items: center;
+    width: 15%;
+}
+.icons img {
+    display: block;
+    width: 45%;
+    height: 15%;
+    object-fit: contain;
+    cursor: pointer;
+}
+
+
+/* ===================== 3. HOME ===================== */
+.home {
+    margin-top: 0%;
+    margin-left: auto;
+    margin-right: auto;
+    width: 98%;
+    border-radius:8%;
+    background-image: url(image1/img1.jpg);
+    background-size: 100% 96%;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    padding: 8%;
+}
+.home-cont {
+    width: 55%;
+    text-align: center;
+}
+.home-cont h1 {
+    font-size: 300%;
+    color: #14584d;
+    margin-bottom: 5%;
+    animation: moveDown 2s ease;
+}
+.logo_home {
+    width: 100%;
+    display: block;
+    margin: 0% auto;
+}
+.home-cont p {
+    font-size: 180%;
+    font-weight: bold;
+    margin: 3% 0%;
+    color: #14584d;
+    animation: moveUp 2s ease, colors 4s infinite alternate;
+}
+.shop-btn {
+    padding: 2% 5%;
+    border-radius: 2em;
+    font-size: 120%;
+    font-weight: bold;
+    text-decoration: none;
+    display: inline-block;
+    color: white;
+    background-color: #98c0ed;
+    margin-top: 5%;
+    transition: all 0.2s ease;
+}
+.shop-btn:hover {
+    transform: translateY(-10%);
+}
+
+@keyframes moveDown {
+    from {
+        transform: translateY(-30%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+@keyframes moveUp {
+    from {
+        transform: translateY(30%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+@keyframes colors {
+    from {
+        color: #65A878;
+    }
+    to {
+        color: #269FC2;
+    }
+}
+/* ===================== 4. PRODUCTS ===================== */
+.prods {
+    width: 98%;
+    margin: 5% auto 0%;
+    padding: 3% 2% 1%;
+}
+
+/* ----- title: "Explore Our Categories" ----- */
+.prods-title {
+    text-align: center;
+    font-size: 300%;
+    animation: pUp 1.5s ease, pRainbow 6s linear infinite;
+}
+.prods-sub {
+    text-align: center;
+    font-size: 180%;
+    font-weight: bold;
+    margin: 1% 0%;
+    animation: pUp 2s ease, pRainbow 6s linear infinite;
+}
+/* the small decoration  ── ♡ ──  (heartbeat) */
+.decoration {
+    display: block;
+    width: 30%;
+    text-align: center;
+    font-size: 200%;
+    margin: 1% auto 0%;
+    animation: pRainbow 4s linear infinite, pBeat 1.6s ease-in-out infinite;
+}
+/* RAINBOW TEXT: the colors are drawn behind the letters, then they slowly slide.
+   (also used by the About title, the category titles and "Birdy Moments") */
+.prods-title,
+.prods-sub,
+.decoration,
+.shelf,
+.abt-title,
+.abt-sub {
+    color: #ff6b6b;          /* shown only if the browser cannot do the rainbow */
+    background-image: linear-gradient(90deg, #ff6b6b, #ff9f43, #f5c518, #65A878, #269FC2, #8b6cf0, #ff6b6b);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* ----- the radio buttons are hidden (they do the filtering and choose the video) ----- */
+.rad {
+    display: none;
+}
+
+/* ----- 3 category cards ----- */
+.cats {
+    display: flex;
+    justify-content: center;
+    gap: 5%;
+    margin: 4% 0% 7%;
+}
+.cat {
+    width: 20%;
+    padding-bottom: 1%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: white;
+    border: 0.25em solid white;
+    border-radius: 35% 35% 8% 8%;
+    box-shadow: 0 0.5em 1.25em rgba(152, 192, 237, 0.6);
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    animation: pUp 1.5s ease;
+}
+.cat-img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: contain;
+    background-color: white;
+    filter: saturate(0.7);
+    transition: all 0.8s ease;
+}
+.cat-name {
+    margin-top: 10%;
+    font-size: 140%;
+    font-weight: bold;
+    color: #14584d;
+    transition: all 0.4s ease;
+}
+
+/* small sound player inside the Birds and Parrots cards (HTML audio tag).
+   The player keeps its normal width, then a circle hides everything
+   except the play / pause button. */
+.cat-snd {
+    width: 14em;
+    height: 2.8em;
+    margin-top: 4%;
+    position: relative;
+    left: 5.6em;                           /* moves the circle to the middle of the card */
+    clip-path: circle(1.4em at 1.4em 50%); /* shows only a circle (the play button) */
+    cursor: pointer;
+    filter: sepia(1) saturate(2.2) hue-rotate(165deg);
+    transition: all 0.4s ease;
+}
+.cat-snd:hover {
+    filter: sepia(1) saturate(3) hue-rotate(165deg) brightness(1.08);
+}
+/* hover: the card lifts, tilts, the image zooms */
+.cat:hover {
+    transform: translateY(-4%) rotate(-2deg);
+    background-color: #a9d0fd;
+    border-color: #269FC2;
+    box-shadow: 0 0 0 0.3em #65A878, 0 0.9em 1.75em rgba(152, 192, 237, 0.9);
+}
+.cat2:hover {
+    transform: translateY(-4%) rotate(2deg);
+}
+.cat:hover .cat-img {
+    transform: scale(1.08);
+    filter: saturate(1.2);
+}
+.cat:hover .cat-name {
+    letter-spacing: 0.1em;
+    color: #2f6757;
+}
+/* the selected category: different look + pulsing ring */
+#pick-birds:checked ~ .cats .cat1,
+#pick-parrots:checked ~ .cats .cat2,
+#pick-supplies:checked ~ .cats .cat3 {
+    background-color: #a9d0fd;
+    border-color: #14584d;
+    transform: translateY(-5%) scale(1.06);
+    animation: pRing 2s infinite;
+}
+#pick-birds:checked ~ .cats .cat1 .cat-img,
+#pick-parrots:checked ~ .cats .cat2 .cat-img,
+#pick-supplies:checked ~ .cats .cat3 .cat-img {
+    filter: saturate(1.2);
+}
+
+/* ----- the title of the products (only the selected category shows its title) ----- */
+.shelf {
+    display: none;
+    align-items: center;
+    gap: 3%;
+    margin-bottom: 3%;
+    font-size: 230%;
+    white-space: nowrap;
+    animation: pUp 1s ease, pRainbow 6s linear infinite;
+}
+/* the two lines on the left and right of a title (also used by "Birdy Moments") */
+.shelf::before,
+.shelf::after,
+.abt-sub::before,
+.abt-sub::after {
+    content: "";
+    flex: 1;
+    height: 0.12em;
+    border-radius: 1em;
+}
+.shelf::before,
+.abt-sub::before {
+    background-image: linear-gradient(90deg, #98c0ed, #65A878);
+}
+.shelf::after,
+.abt-sub::after {
+    background-image: linear-gradient(270deg, #98c0ed, #65A878);
+}
+#pick-birds:checked ~ .shelf-birds,
+#pick-parrots:checked ~ .shelf-parrots,
+#pick-supplies:checked ~ .shelf-supplies {
+    display: flex;
+}
+
+/* ----- the products live inside a soft blue panel ----- */
+.items {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 3%;
+    padding: 5% 3% 0%;
+    background-color: rgba(207, 227, 251, 0.45);
+    border: 0.2em solid white;
+    border-radius: 4%;
+    box-shadow: 0 0.5em 1.25em rgba(152, 192, 237, 0.6);
+}
+
+/* ----- product card: it HANGS from a wooden bar by two ropes and swings slowly -----
+   (all the products are hidden at first, then the radio buttons show the right ones) */
+.prod {
+    display: none;
+    position: relative;
+    width: 19%;
+    aspect-ratio: 4 / 5;
+    margin-top: 6%;                  /* space for the bar and the ropes */
+    margin-bottom: 3%;
+    perspective: 60em;
+    border-radius: 6%;
+    box-shadow: 0 0.5em 1.25em rgba(152, 192, 237, 0.6);
+    transform-origin: 50% -12%;      /* the card swings from the middle of the bar */
+    transition: all 0.4s ease;
+    animation: pSway 4s ease-in-out infinite alternate, pUp 1s ease;
+}
+#pick-birds:checked ~ .items .is-bird,
+#pick-parrots:checked ~ .items .is-parrot,
+#pick-supplies:checked ~ .items .is-supply {
+    display: block;
+}
+/* every card swings a little different */
+.prod:nth-child(2n) {
+    animation-duration: 5s, 1s;
+    animation-delay: -1.5s, 0s;
+}
+.prod:nth-child(3n) {
+    animation-duration: 3.5s, 1s;
+    animation-delay: -2.5s, 0s;
+}
+.prod:nth-child(5n) {
+    animation-duration: 4.5s, 1s;
+    animation-delay: -0.5s, 0s;
+}
+/* hover: the card stops swinging and gets a colorful border (blue ring + green ring) */
+.prod:hover {
+    transform: none;
+    z-index: 5;
+    animation-play-state: paused;
+    box-shadow: 0 0 0 0.2em #269FC2, 0 0 0 0.4em #65A878, 0 0.9em 1.75em rgba(152, 192, 237, 0.9);
+}
+/* the wooden bar: one piece above every card (the pieces touch each other, so every
+   row has one long bar). It swings the opposite way of the card, so the bar stays still. */
+.prod::before {
+    content: "";
+    position: absolute;
+    left: -7.9%;
+    top: -12.5%;
+    width: 115.8%;
+    height: 0.5em;
+    transform-origin: 50% 50%;
+    background-image: linear-gradient(180deg, #d9a16a, #b57a45, #8a5a2e);
+    box-shadow: 0 0.2em 0.4em rgba(138, 90, 46, 0.35);
+    animation: inherit;
+    animation-direction: alternate-reverse, normal;
+}
+/* the two ropes: from the top corners of the card up to the middle of the bar */
+.prod::after {
+    content: "";
+    position: absolute;
+    left: 0%;
+    top: -12%;
+    width: 100%;
+    height: 12%;
+    background-image: linear-gradient(to top left, transparent 47%, #b99a6b 49%, #b99a6b 51%, transparent 53%),
+                      linear-gradient(to top right, transparent 47%, #b99a6b 49%, #b99a6b 51%, transparent 53%),
+                      radial-gradient(circle, #8a5a2e 55%, transparent 60%);
+    background-position: 0% 0%, 100% 0%, 50% 0%;
+    background-size: 50% 100%, 50% 100%, 0.9em 0.9em;
+    background-repeat: no-repeat;
+}
+
+/* the image fills the whole card */
+.prod-pic {
+    width: 100%;
+    height: 100%;
+    border-radius: 6%;
+    background-image: linear-gradient(180deg, white, #e8f3ff);
+    padding-bottom: 27%;     /* keeps the whole image above the name bar */
+    overflow: hidden;
+}
+.prod-pic img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;     /* the whole image is always visible */
+    transition: all 0.8s ease;
+}
+.prod:hover .prod-pic img {
+    transform: scale(1.08);
+}
+
+/* the flip panel (front = name, back = details) */
+.prod-box {
+    position: absolute;
+    left: 4%;
+    bottom: 4%;
+    width: 92%;
+    height: 22%;
+    transform-style: preserve-3d;
+    transition: all 0.8s ease;
+}
+.prod:hover .prod-box {
+    height: 60%;
+    transform: rotateX(180deg);
+}
+.prod-front,
+.prod-back {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 1.25em;
+    box-shadow: 0 0.25em 0.75em rgba(0, 0, 0, 0.2);
+    backface-visibility: hidden;
+}
+.prod-front {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image: linear-gradient(120deg, #dfeee3, #cfe3fb);
+}
+.prod-name {
+    font-size: 140%;
+    color: #14584d;
+    animation: pColor 4s infinite alternate;
+}
+.prod-back {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4% 6%;
+    background-color: white;
+    transform: rotateX(180deg);
+}
+
+/* the details on the back: each one has its own reveal effect */
+.prod-title,
+.prod-desc,
+.prod-price,
+.prod-stat,
+.prod-buy {
+    opacity: 0;
+    transition: opacity 0.5s ease, transform 0.6s ease;
+}
+.prod-title {
+    width: 100%;
+    margin-bottom: 3%;
+    font-size: 130%;
+    color: #14584d;
+    transform: translateX(-10%);
+}
+.prod-desc {
+    width: 100%;
+    margin-bottom: 3%;
+    font-size: 95%;
+    line-height: 1.4;
+    color: #269FC2;
+    transform: translateY(40%);
+}
+.prod-price {
+    margin-bottom: 3%;
+    font-size: 170%;
+    font-weight: bold;
+    color: #14584d;
+    transform: scale(0.3) rotate(-15deg);
+}
+.prod-stat {
+    margin-bottom: 3%;
+    padding: 2% 5%;
+    border-radius: 2em;
+    font-size: 90%;
+    font-weight: bold;
+    transform: translateX(30%);
+}
+/* "Available" (green, pulsing) */
+.ok {
+    background-color: #dfeee3;
+    color: #14584d;
+    animation: pPulse 2s infinite;
+}
+/* "Buy Now" button (same style as Shop Now) */
+.prod-buy {
+    width: 100%;
+    padding: 3% 5%;
+    border: none;
+    border-radius: 2em;
+    background-color: #98c0ed;
+    color: white;
+    font-family: inherit;
+    font-size: 120%;
+    font-weight: bold;
+    cursor: pointer;
+    transform: translateY(60%);
+    transition: opacity 0.5s ease, transform 0.6s ease, background-color 0.3s ease, color 0.3s ease;
+}
+/* on hover the details appear one after another */
+.prod:hover .prod-title { opacity: 1; transform: none; transition-delay: 0.35s; }
+.prod:hover .prod-desc  { opacity: 1; transform: none; transition-delay: 0.45s; }
+.prod:hover .prod-price { opacity: 1; transform: none; transition-delay: 0.55s; }
+.prod:hover .prod-stat  { opacity: 1; transform: none; transition-delay: 0.65s; }
+.prod:hover .prod-buy   { opacity: 1; transform: none; transition-delay: 0.75s; }
+.prod:hover .prod-buy:hover {
+    transform: translateY(-10%);
+    background-color: #a9d0fd;
+    color: #14584d;
+    transition-delay: 0s;
+}
+.prod-buy:active {
+    transform: scale(0.95);
+}
+
+/* animations of the products (some of them are also used in the About section) */
+@keyframes pUp {
+    from {
+        transform: translateY(30%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+@keyframes pSway {
+    from {
+        rotate: -2deg;
+    }
+    to {
+        rotate: 2deg;
+    }
+}
+@keyframes pRing {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(152, 192, 237, 0.9);
+    }
+    50% {
+        box-shadow: 0 0 0 0.9em rgba(152, 192, 237, 0);
+    }
+}
+@keyframes pPulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(101, 168, 120, 0.7);
+    }
+    50% {
+        box-shadow: 0 0 0 0.4em rgba(101, 168, 120, 0);
+    }
+}
+@keyframes pRainbow {
+    from {
+        background-position: 0% 50%;
+    }
+    to {
+        background-position: 200% 50%;
+    }
+}
+@keyframes pBeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+@keyframes pColor {
+    from {
+        color: #14584d;
+    }
+    to {
+        color: #269FC2;
+    }
+}
+/* ===================== 5. ABOUT US ===================== */
+.abt {
+    width: 98%;
+    margin: 9% auto 0%;
+    padding: 0% 2% 4%;
+    scroll-margin-top: 6em;
+}
+/* a soft line above the About section */
+.abt::before {
+    content: "";
+    display: block;
+    width: 30%;
+    height: 0.25em;
+    margin: 0% auto 5%;
+    border-radius: 1em;
+    background-image: linear-gradient(90deg, transparent, #98c0ed, #65A878, #98c0ed, transparent);
+}
+.abt-tag {
+    width: 22%;
+    margin: 0% auto 2%;
+    padding: 1% 0%;
+    border: 0.2em solid white;
+    border-radius: 2em;
+    text-align: center;
+    font-size: 150%;
+    font-weight: bold;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: white;
+    background-image: linear-gradient(90deg, #65A878, #269FC2);
+    box-shadow: 0 0 0 0.2em #cfe3fb, 0 0.4em 1em rgba(38, 159, 194, 0.45);
+    animation: pUp 1s ease, pBeat 3s ease-in-out infinite;
+}
+.abt-tag::before {
+    content: "✦ ";
+}
+.abt-tag::after {
+    content: " ✦";
+}
+.abt-title {
+    text-align: center;
+    font-size: 300%;
+    animation: pUp 1.5s ease, pRainbow 6s linear infinite;
+}
+.abt-text {
+    margin: 1% auto 3%;
+    text-align: center;
+    font-size: 150%;
+    color: #14584d;
+    animation: pUp 2s ease;
+}
+
+/* ----- care tips: 6 round cards placed around a circle -----
+   The box (.tips) is a square. Every card is placed with "left" and "top" in %,
+   like the 6 numbers on a clock. */
+.tips {
+    position: relative;
+    width: 56%;
+    aspect-ratio: 1 / 1;
+    margin: 0% auto 7%;
+}
+/* the dashed circle behind the cards (it turns slowly) */
+.tips::before {
+    content: "";
+    position: absolute;
+    left: 14%;
+    top: 14%;
+    width: 72%;
+    height: 72%;
+    border: 0.25em dashed #98c0ed;
+    border-radius: 50%;
+    animation: turn 40s linear infinite;
+}
+.tip {
+    position: absolute;
+    width: 28%;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2%;
+    background-color: white;
+    border: 0.25em solid white;
+    border-radius: 50%;
+    box-shadow: 0 0.5em 1.25em rgba(152, 192, 237, 0.6);
+    transition: all 0.4s ease;
+    animation: pUp 1s ease;
+}
+/* the place of each card on the circle */
+.tip:nth-child(1) { left: 36%;   top: 0%;  }
+.tip:nth-child(2) { left: 67.2%; top: 18%; }
+.tip:nth-child(3) { left: 67.2%; top: 54%; }
+.tip:nth-child(4) { left: 36%;   top: 72%; }
+.tip:nth-child(5) { left: 4.8%;  top: 54%; }
+.tip:nth-child(6) { left: 4.8%;  top: 18%; }
+
+.tip-num {
+    font-size: 85%;
+    font-weight: bold;
+    color: #65A878;
+}
+.tip-ico {
+    display: block;
+    width: 1.9em;
+    height: 1.9em;
+    line-height: 1.9em;
+    font-size: 200%;
+    border-radius: 50%;
+    background-image: linear-gradient(135deg, #dfeee3, #cfe3fb);
+    transition: all 0.4s ease;
+}
+.tip-name {
+    margin-top: 2%;
+    font-size: 125%;
+    color: #14584d;
+    transition: all 0.4s ease;
+}
+.tip-text {
+    margin-top: 2%;
+    padding: 0% 8%;
+    font-size: 85%;
+    color: #2f6757;
+}
+.tip:hover {
+    transform: scale(1.1);
+    z-index: 3;
+    background-color: #a9d0fd;
+    border-color: #269FC2;
+    box-shadow: 0 0 0 0.3em #65A878, 0 0.9em 1.75em rgba(152, 192, 237, 0.9);
+}
+.tip:hover .tip-ico {
+    transform: scale(1.15) rotate(-10deg);
+    background-image: linear-gradient(135deg, white, #dfeee3);
+}
+/* the middle of the circle */
+.tips-mid {
+    position: absolute;
+    left: 34%;
+    top: 34%;
+    width: 32%;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-image: linear-gradient(135deg, #65A878, #269FC2);
+    box-shadow: 0 0.5em 1.25em rgba(38, 159, 194, 0.4);
+    animation: pBeat 3s ease-in-out infinite;
+}
+.mid-ico {
+    font-size: 300%;
+}
+.mid-name {
+    font-size: 150%;
+    color: white;
+}
+@keyframes turn {
+    from { rotate: 0deg; }
+    to   { rotate: 360deg; }
+}
+
+/* ----- "Birdy Moments": one big round screen + 4 small circles to choose a video ----- */
+.abt-sub {
+    display: flex;
+    align-items: center;
+    gap: 3%;
+    margin-bottom: 3%;
+    font-size: 230%;
+    white-space: nowrap;
+    animation: pUp 1s ease, pRainbow 6s linear infinite;
+}
+.tv {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6%;
+    width: 90%;
+    margin: 0% auto;
+}
+/* the big screen is a full circle (on the left) */
+.tv-screen {
+    width: 50%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border: 0.4em solid white;
+    border-radius: 50%;
+    background-color: #cfe3fb;
+    box-shadow: 0 0.5em 1.25em rgba(152, 192, 237, 0.6);
+}
+/* every video fills the whole circle; only the chosen one is shown */
+.tv-vid {
+    display: none;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 30%;   /* keeps the upper part (the birds) in the circle */
+    animation: pUp 0.8s ease;
+}
+#v1:checked ~ .tv-screen .tv-v1,
+#v2:checked ~ .tv-screen .tv-v2,
+#v3:checked ~ .tv-screen .tv-v3,
+#v4:checked ~ .tv-screen .tv-v4 {
+    display: block;
+}
+/* the 4 small circles on the right (they lean to the right, one step after the other) */
+.tv-list {
+    width: 34%;
+}
+.tv-pick {
+    display: flex;
+    align-items: center;
+    gap: 8%;
+    margin-bottom: 5%;
+    cursor: pointer;
+    transition: all 0.4s ease;
+}
+.tv-pick:nth-child(2) { margin-left: 8%; }
+.tv-pick:nth-child(3) { margin-left: 16%; }
+.tv-pick:nth-child(4) { margin-left: 24%; }
+.tv-thumb {
+    width: 30%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border: 0.25em solid white;
+    border-radius: 50%;
+    box-shadow: 0 0.3em 0.8em rgba(152, 192, 237, 0.7);
+    filter: saturate(0.7);
+    transition: all 0.4s ease;
+}
+.tv-name {
+    font-size: 110%;
+    font-weight: bold;
+    color: #14584d;
+    transition: all 0.4s ease;
+}
+.tv-pick:hover .tv-thumb {
+    transform: scale(1.08);
+    filter: saturate(1.2);
+    box-shadow: 0 0 0 0.2em #269FC2, 0 0 0 0.4em #65A878;
+}
+.tv-pick:hover .tv-name {
+    color: #269FC2;
+}
+/* the chosen one */
+#v1:checked ~ .tv-list .tv-p1 .tv-thumb,
+#v2:checked ~ .tv-list .tv-p2 .tv-thumb,
+#v3:checked ~ .tv-list .tv-p3 .tv-thumb,
+#v4:checked ~ .tv-list .tv-p4 .tv-thumb {
+    filter: saturate(1.2);
+    box-shadow: 0 0 0 0.2em #14584d, 0 0 0 0.45em #98c0ed;
+    animation: pRing 2s infinite;
+}
+#v1:checked ~ .tv-list .tv-p1 .tv-name,
+#v2:checked ~ .tv-list .tv-p2 .tv-name,
+#v3:checked ~ .tv-list .tv-p3 .tv-name,
+#v4:checked ~ .tv-list .tv-p4 .tv-name {
+    color: #269FC2;
+}
+
+/* ----- end of the section ----- */
+.abt-end {
+    margin-top: 5%;
+    text-align: center;
+    font-size: 150%;
+    font-weight: bold;
+    animation: pColor 4s infinite alternate;
+}
+.abt-btn {
+    width: 30%;
+    margin: 0% auto;
+    text-align: center;
+}
+
+
+/* ===================== 6. FOOTER ===================== */
+.footer {
+    background-image: url(image1/imgfooter2.jpg);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    margin-top: 4%;
+    padding: 4% 3% 1%;
+    border-radius: 5% 5% 0% 0%;
+    color: #49665b;
+}
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-left: 6%;
+    padding-right: 4%;
+    gap: 5%;
+}
+.footer-section {
+    width: 30%;
+}
+.footer-logo {
+    width: 55%;
+    height: auto;
+    margin-bottom: 3%;
+}
+/* the titles: a small colorful line under each one */
+.footer-section h3 {
+    color: #14584d;
+    font-size: 1.56em;
+    margin-bottom: 6%;
+    padding-bottom: 3%;
+    background-image: linear-gradient(90deg, #65A878, #269FC2);
+    background-repeat: no-repeat;
+    background-position: 0% 100%;
+    background-size: 30% 0.15em;
+}
+.footer-section p {
+    font-size: 1.1em;
+    line-height: 1.8;
+    margin-bottom: 3%;
+}
+/* the links */
+.footer-section ul {
+    list-style: none;
+}
+.footer-section ul li {
+    margin-bottom: 4%;
+}
+.footer-section a {
+    text-decoration: none;
+    color: #49665b;
+    transition: all 0.3s ease;
+}
+.footer-section ul li a::before {
+    content: "› ";
+    color: #65A878;
+    font-weight: bold;
+}
+.footer-section ul li a:hover {
+    color: #269FC2;
+    padding-left: 4%;
+}
+/* the copyright line */
+.footer-bottom {
+    text-align: center;
+    border-top: 0.1em solid #b9d3c3;
+    margin-top: 4%;
+    padding-top: 2%;
+    font-size: 1.3em;
+    color: #14584d;
+}
+/*  RESPONSIVE  */
+/* ===================== LAPTOP (769px to 1024px) ===================== */
+@media (min-width: 769px) and (max-width: 1024px) {
+
+    /* navbar links: size in vw (1vw = 1% of screen width) so they never touch each other */
+    .pages a { font-size: 1.9vw; white-space: nowrap; }
+    .abt-tag { width: 30%; font-size: 120%; letter-spacing: 0.15em; }
+    .tips { width: 90%; }
+    .tip-name { font-size: 110%; }
+    .tip-text { font-size: 80%; }
+    .cat-name { font-size: 120%; }
+    .footer-container { padding-left: 3%; }
+
+    /* product cards: the text is sized with "vw" (1vw = 1% of the screen width),
+       so it gets smaller together with the card and stays inside it */
+    .prod-name { font-size: 1.6vw; }
+    .prod-title { font-size: 1.5vw; margin-bottom: 1%; }
+    .prod-desc { font-size: 1.15vw; line-height: 1.25; margin-bottom: 1%; }
+    .prod-price { font-size: 2.1vw; margin-bottom: 1%; }
+    .prod-stat { font-size: 1.1vw; margin-bottom: 1%; }
+    .prod-buy { font-size: 1.4vw; padding: 2% 5%; }
+}
+
+/* ===================== TABLET (481px to 768px) ===================== */
+@media (min-width: 481px) and (max-width: 768px) {
+
+    /* navbar */
+    .pages { width: 56%; }
+    .pages li { margin: 0 1%; }
+    .pages a { font-size: 2.4vw; padding: 5%; white-space: nowrap; }
+    .logo { width: 14%; }
+    .icons { width: 18%; }
+
+    /* home */
+    .home { padding: 10%; }
+    .home-cont { width: 70%; }
+    .home-cont h1 { font-size: 220%; }
+    .home-cont p { font-size: 130%; }
+
+    /* products */
+    .prods-title { font-size: 220%; }
+    .prods-sub { font-size: 130%; }
+    .cats { gap: 3%; }
+    .cat { width: 28%; }
+    .cat-name { font-size: 110%; }
+    .shelf { font-size: 170%; }
+    /* 3 product cards in every row (the cards are bigger, so the text fits) */
+    .items { column-gap: 5%; }
+    .prod { width: 30%; }
+    .prod::before { left: -8.3%; width: 116.7%; }
+    /* the text is sized with "vw" (1vw = 1% of the screen width),
+       so it gets smaller together with the card and stays inside it */
+    .prod-name { font-size: 2.5vw; }
+    .prod-title { font-size: 2.4vw; margin-bottom: 1%; }
+    .prod-desc { font-size: 1.8vw; line-height: 1.25; margin-bottom: 1%; }
+    .prod-price { font-size: 3.3vw; margin-bottom: 1%; }
+    .prod-stat { font-size: 1.7vw; margin-bottom: 1%; }
+    .prod-buy { font-size: 2.1vw; padding: 2% 5%; }
+
+    /* about */
+    .abt-tag { width: 38%; font-size: 110%; letter-spacing: 0.12em; }
+    .abt-title { font-size: 220%; }
+    .abt-text { font-size: 120%; }
+    .tips { width: 92%; }
+    .tip-name { font-size: 110%; }
+    .tip-text { font-size: 75%; }
+    .abt-sub { font-size: 170%; }
+    .tv { width: 96%; }
+    .tv-name { font-size: 90%; }
+    .abt-end { font-size: 120%; }
+    .abt-btn { width: 40%; }
+
+    /* footer */
+    .footer-container { padding-left: 2%; padding-right: 2%; }
+    .footer-section h3 { font-size: 1.3em; }
+    .footer-section p { font-size: 0.95em; }
+}
+
+/* ===================== SMALL TABLET (481px to 680px) ===================== */
+@media (min-width: 481px) and (max-width: 680px) {
+
+    .tips { width: 100%; }
+    .tip { padding: 1%; }
+    .tip-num { font-size: 65%; }
+    .tip-ico { font-size: 110%; }
+    .tip-name { font-size: 80%; margin-top: 0%; }
+    .tip-text { font-size: 58%; padding: 0%; line-height: 1.2; }
+    .mid-ico { font-size: 220%; }
+    .mid-name { font-size: 110%; }
+}
+
+
+/* ===================== MOBILE (480px and below) ===================== */
+@media (max-width: 480px) {
+
+    /* ----- navbar: row 1 = logo + icons, row 2 = the links ----- */
+    body { padding-top: 24%; }
+    #home, #categories, #birds { scroll-margin-top: 10em; }
+    .navbar { flex-wrap: wrap; padding: 1% 3%; }
+    .logo { width: 22%; }
+    .icons { width: 30%; }
+    .pages {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 0%;
+        padding: 1% 0%;
+    }
+    .pages li { margin: 0%; }
+    .pages a { font-size: 95%; padding: 2%; }
+
+    /* ----- home ----- */
+    .home { padding: 8%; }
+    .home-cont { width: 100%; }
+    .home-cont h1 { font-size: 170%; }
+    .home-cont p { font-size: 100%; }
+    .shop-btn { font-size: 90%; }
+
+    /* ----- products: titles ----- */
+    .prods { padding: 6% 2% 1%; }
+    .prods-title { font-size: 170%; }
+    .prods-sub { font-size: 100%; }
+    .decoration { width: 60%; font-size: 150%; }
+
+    /* ----- category cards ----- */
+    .cats { gap: 3%; }
+    .cat { width: 30%; }
+    .cat-name { font-size: 80%; margin-top: 5%; text-align: center; letter-spacing: 0; }
+    .cat:hover .cat-name { letter-spacing: 0; }
+
+    /* ----- products: 2 cards in every row ----- */
+    .shelf { font-size: 120%; }
+    .items { column-gap: 6%; padding: 9% 3% 0%; }
+    .prod { width: 46%; }
+    /* the wooden bar piece is a little shorter because the gap is bigger */
+    .prod::before { left: -6.5%; width: 113%; }
+    .prod-name { font-size: 85%; text-align: center; }
+    .prod-title { font-size: 90%; margin-bottom: 1%; }
+    .prod-desc { font-size: 60%; line-height: 1.25; margin-bottom: 1%; }
+    .prod-price { font-size: 110%; margin-bottom: 1%; }
+    .prod-stat { font-size: 60%; margin-bottom: 1%; }
+    .prod-buy { font-size: 75%; padding: 2% 5%; }
+
+    /* ----- about ----- */
+    .abt { margin-top: 14%; }
+    .abt-tag { width: 60%; font-size: 90%; letter-spacing: 0.1em; padding: 2% 0%; }
+    .abt-title { font-size: 170%; }
+    .abt-text { font-size: 100%; }
+
+    /* care tips:  */
+    .tips { width: 100%; }
+    .tips::before { left: 16%; top: 16%; width: 68%; height: 68%; }
+    .tip { width: 32%; padding: 1%; }
+    .tip:nth-child(1) { left: 34%;   top: 0%;  }
+    .tip:nth-child(2) { left: 63.4%; top: 17%; }
+    .tip:nth-child(3) { left: 63.4%; top: 51%; }
+    .tip:nth-child(4) { left: 34%;   top: 68%; }
+    .tip:nth-child(5) { left: 4.6%;  top: 51%; }
+    .tip:nth-child(6) { left: 4.6%;  top: 17%; }
+    .tip-num { font-size: 55%; }
+    .tip-ico { font-size: 90%; }
+    .tip-name { font-size: 62%; margin-top: 0%; }
+    .tip-text { font-size: 48%; padding: 0%; line-height: 1.15; }
+    .tips-mid { left: 37%; top: 37%; width: 26%; }
+    .mid-ico { font-size: 150%; }
+    .mid-name { font-size: 80%; }
+
+    /* videos: the big circle on top, the 4 small circles under it */
+    .abt-sub { font-size: 120%; }
+    .tv { flex-direction: column; width: 100%; gap: 4%; }
+    .tv-screen { width: 90%; }
+    .tv-list { width: 90%; margin-top: 4%; }
+    .tv-pick:nth-child(2) { margin-left: 4%; }
+    .tv-pick:nth-child(3) { margin-left: 8%; }
+    .tv-pick:nth-child(4) { margin-left: 12%; }
+    .tv-thumb { width: 22%; }
+    .tv-name { font-size: 100%; }
+    .abt-end { font-size: 100%; }
+    .abt-btn { width: 60%; }
+
+    /* ----- footer: the 3 parts under each other ----- */
+    .footer-container {
+        flex-direction: column;
+        padding-left: 4%;
+        padding-right: 4%;
+        gap: 4%;
+    }
+    .footer-section { width: 100%; margin-bottom: 6%; }
+    .footer-logo { width: 40%; }
+    .footer-section h3 { font-size: 1.3em; }
+    .footer-bottom { font-size: 0.9em; }
+}
+/* ===================== DESKTOP / LARGE SCREEN (1025px and up) ===================== */
+@media (min-width: 1025px) and (max-width: 1300px) {
+
+    /* navbar links a little smaller so they do not touch each other */
+    .pages a { font-size: 1.9vw; white-space: nowrap; }
+}
