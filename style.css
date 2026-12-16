@@ -1089,10 +1089,19 @@ body {
     .pages a { font-size: 95%; padding: 2%; }
 
     /* ----- home ----- */
-    .home { padding: 8%; }
-    .home-cont { width: 100%; }
-    .home-cont h1 { font-size: 170%; }
-    .home-cont p { font-size: 100%; }
+    .home { padding: 8% 5%;
+    justify-content: flex-start; }
+    .home-cont { width: 55%; 
+    text-align: left;
+display: block;}
+    .home-cont h1 { font-size: 170%; 
+    text-align: left;}
+    .logo_home{
+        width: 100%;
+        margin: 0% auto;
+    }
+    .home-cont p { font-size: 100%;
+    text-align: left; }
     .shop-btn { font-size: 90%; }
 
     /* ----- products: titles ----- */
